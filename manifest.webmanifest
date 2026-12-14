@@ -1,0 +1,9 @@
+{
+  "name": "NEVER FINISHED — Daily Motivation",
+  "short_name": "Never Finished",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d130f",
+  "theme_color": "#101812",
+  "icons": []
+}
