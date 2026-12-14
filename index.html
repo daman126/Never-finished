@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101812">
+<title>NEVER FINISHED — Daily Motivation</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#0d130f;--panel:#151f18;--panel2:#1c2920;--line:#2a3b2f;--text:#f2f5ef;--muted:#a5b2a7;--green:#b7f36b;--gold:#e8c875}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#263b2a 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:25px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px}.brand{font-weight:900;letter-spacing:.16em;font-size:13px}.tag{font-size:11px;color:var(--green);border:1px solid #506b3c;border-radius:99px;padding:5px 9px;letter-spacing:.1em}
+h1{font-size:clamp(35px,8vw,58px);line-height:.98;letter-spacing:-.055em;margin:0 0 12px;font-weight:900}.sub{color:var(--muted);margin:0 0 25px}.date{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin-bottom:10px}
+.card{background:linear-gradient(145deg,#1a281e,#131b16);border:1px solid var(--line);border-radius:22px;padding:22px;margin:15px 0;box-shadow:0 14px 38px #0002}.eyebrow{font-size:11px;color:var(--green);font-weight:800;letter-spacing:.14em;text-transform:uppercase}.quote{font-size:clamp(23px,5vw,34px);line-height:1.2;font-weight:750;letter-spacing:-.035em;margin:13px 0}.byline{color:var(--muted);font-size:13px}.challenge{font-size:19px;font-weight:700;margin:10px 0 5px}.small{font-size:13px;color:var(--muted);margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}button{border:0;border-radius:13px;padding:12px 16px;font-weight:800;font-size:14px;cursor:pointer;background:var(--green);color:#14200f}button.secondary{background:#26352a;color:var(--text);border:1px solid #3b5140}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px}.stat strong{display:block;font-size:23px}.stat span{color:var(--muted);font-size:12px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:12px 0 6px}input,textarea{width:100%;background:#0e1711;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}textarea{min-height:78px;resize:vertical}.section-title{font-size:20px;letter-spacing:-.03em;margin:25px 0 8px}.footer{text-align:center;color:#718075;font-size:11px;margin-top:28px;letter-spacing:.08em}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#eaf6df;color:#14200f;padding:10px 16px;border-radius:99px;font-weight:700;font-size:13px;display:none;box-shadow:0 8px 30px #0006}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.card{padding:19px}.top{margin-bottom:25px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand">NF / NEVER FINISHED</div><div class="tag">DAILY STANDARD</div></div>
+  <div class="date" id="today"></div>
+  <h1>BETTER IS<br>BUILT DAILY.</h1>
+  <p class="sub">No shortcuts. No perfect days required. Just keep showing up.</p>
+
+  <section class="card">
+    <div class="eyebrow">Today's mindset</div>
+    <div class="quote" id="quote">You don't need to be better than everyone today. Be better than you were yesterday.</div>
+    <div class="byline" id="source">A reminder to keep your own standard.</div>
+    <div class="row">
+      <button id="newQuote">New perspective</button>
+      <button class="secondary" id="saveQuote">☆ Save quote</button>
+      <button class="ghost" id="shareQuote">Share</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow">The daily challenge</div>
+    <div class="challenge" id="challenge">Do one useful thing you've been putting off.</div>
+    <p class="small" id="challengeNote">Small actions build momentum. Keep it realistic.</p>
+    <div class="row"><button class="secondary" id="newChallenge">Give me another</button><button id="doneChallenge">I've done it ✓</button></div>
+  </section>
+
+  <div class="grid">
+    <div class="stat"><strong id="doneCount">0</strong><span>CHALLENGES COMPLETED</span></div>
+    <div class="stat"><strong id="savedCount">0</strong><span>SAVED REMINDERS</span></div>
+  </div>
+
+  <h2 class="section-title">Your reason</h2>
+  <section class="card">
+    <p class="small">When motivation dips, remember what you're working towards.</p>
+    <label for="reason">MY WHY</label>
+    <textarea id="reason" placeholder="Write what matters to you..."></textarea>
+    <label for="goal">WHAT I'M WORKING TOWARDS</label>
+    <input id="goal" placeholder="e.g. Become more consistent">
+    <div class="row"><button id="saveGoals">Save my reason</button></div>
+  </section>
+
+  <h2 class="section-title">Saved reminders</h2>
+  <section class="card" id="savedList"><p class="small">Your saved quotes will appear here.</p></section>
+  <div class="footer">NEVER FINISHED · PROGRESS OVER PERFECTION</div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const quotes=[
+["You don't need to be better than everyone today. Be better than you were yesterday.","A reminder to keep your own standard."],
+["Discipline is choosing what matters over what feels easiest right now.","Consistency beats a burst of motivation."],
+["You cannot control every result. You can control the effort you bring.","Focus on the next useful action."],
+["Progress is often quiet. Keep doing the work when nobody is watching.","The habits count, even when the results take time."],
+["A setback is information, not your identity.","Learn, adjust, and move forward."],
+["Confidence grows when you keep promises to yourself.","Start with a promise you can actually keep."],
+["You don't have to feel ready to begin.","Make the first step small enough to take."],
+["Great teams are built by people who make the people around them better.","Bring energy, effort and respect."],
+["Your future is shaped by ordinary choices repeated over time.","Make today's choice a good one."],
+["Stay coachable. Stay curious. Keep improving.","There is always something to learn."]
+];
+const challenges=[
+["Do one useful thing you've been putting off.","Choose a task that takes 5–15 minutes."],
+["Give someone a genuine compliment or thank-you.","Make somebody else's day a little better."],
+["Spend ten minutes learning something new.","Read, practise or explore a skill."],
+["Tidy one small area you use every day.","A clearer space can make the next task easier."],
+["Write down one thing that went well today.","Notice progress, not just what is unfinished."],
+["Ask someone for feedback and listen carefully.","You don't have to agree with every point to learn."],
+["Put your phone away for one focused block.","Give one task your full attention."],
+["Prepare one thing that will make tomorrow easier.","Set your future self up well."],
+["Take a proper break and get some fresh air.","Recovery is part of making progress."],
+["Practise a skill slowly and pay attention to the basics.","Quality reps matter more than rushing."]
+];
+const $=id=>document.getElementById(id);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let saved=get("nf_saved",[]),completed=get("nf_completed",0),qIndex=get("nf_q",0),cIndex=get("nf_c",0);
+function dayIndex(arr){const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)%arr.length}
+function showToast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",1900)}
+function renderQuote(){const q=quotes[qIndex%quotes.length];$("quote").textContent=q[0];$("source").textContent=q[1];$("savedCount").textContent=saved.length;renderSaved()}
+function renderChallenge(){const c=challenges[cIndex%challenges.length];$("challenge").textContent=c[0];$("challengeNote").textContent=c[1]}
+function renderSaved(){$("savedList").innerHTML="";if(!saved.length){$("savedList").innerHTML='<p class="small">Your saved quotes will appear here.</p>';return}saved.forEach((q,i)=>{const p=document.createElement("p");p.className="small";p.style.cssText="padding:9px 0;border-bottom:1px solid var(--line);color:var(--text)";p.textContent="“"+q+"”";$("savedList").appendChild(p)})}
+$("today").textContent=new Intl.DateTimeFormat(undefined,{weekday:"long",day:"numeric",month:"long"}).format(new Date());
+qIndex=dayIndex(quotes);cIndex=dayIndex(challenges);$("doneCount").textContent=completed;
+$("reason").value=get("nf_reason","");$("goal").value=get("nf_goal","");
+renderQuote();renderChallenge();
+$("newQuote").onclick=()=>{qIndex=(qIndex+1)%quotes.length;set("nf_q",qIndex);renderQuote()};
+$("saveQuote").onclick=()=>{const q=$("quote").textContent;if(!saved.includes(q)){saved.unshift(q);set("nf_saved",saved);renderQuote();showToast("Reminder saved")}else showToast("Already saved")};
+$("shareQuote").onclick=async()=>{const text=$("quote").textContent;if(navigator.share){try{await navigator.share({title:"NEVER FINISHED",text})}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(text);showToast("Quote copied")}};
+$("newChallenge").onclick=()=>{cIndex=(cIndex+1)%challenges.length;renderChallenge()};
+$("doneChallenge").onclick=()=>{completed++;set("nf_completed",completed);$("doneCount").textContent=completed;showToast("Good work. Keep building.")};
+$("saveGoals").onclick=()=>{set("nf_reason",$("reason").value);set("nf_goal",$("goal").value);showToast("Your reason has been saved")};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body>
+</html>
